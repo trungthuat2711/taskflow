@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --canvas: #edf0f3;
+  --surface: #ffffff;
+  --ink: #172036;
+  --on-ink: #ffffff;
+  --muted: #5e6a7d;
+  --line: #d5dbe3;
+  --highlight: #ffd43b;
+  --on-highlight: #172036;
+  --danger: #c8372d;
+  --wash-cool: #b9caf3;
+  --wash-warm: color-mix(in oklab, #ffd43b 55%, transparent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #10141c;
+  --surface: #1a2030;
+  --ink: #e8ecf2;
+  --on-ink: #10141c;
+  --muted: #98a3b5;
+  --line: #2b3445;
+  --danger: #ff8a80;
+  --wash-cool: #1d2b52;
+  --wash-warm: color-mix(in oklab, #ffd43b 13%, transparent);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-highlight: var(--highlight);
+  --color-on-highlight: var(--on-highlight);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --radius-column: 12px;
+  --radius-panel: 24px;
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+  }
+
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--highlight);
+    color: var(--on-highlight);
+  }
+}
+
+@layer components {
+  .auth-backdrop {
+    background:
+      radial-gradient(75% 70% at 0% 0%, var(--wash-cool), transparent 75%),
+      radial-gradient(
+        55% 50% at 95% 5%,
+        color-mix(in oklab, var(--wash-cool) 75%, transparent),
+        transparent 75%
+      ),
+      radial-gradient(70% 60% at 100% 110%, var(--wash-warm), transparent 75%),
+      var(--canvas);
+  }
+
+  .auth-dots {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--ink) 24%, transparent) 1.2px,
+      transparent 1.6px
+    );
+    background-size: 18px 18px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 75% 70% at 50% 50%,
+      #000 25%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 75% 70% at 50% 50%,
+      #000 25%,
+      transparent 100%
+    );
+  }
+
+  .auth-fly {
+    transform-origin: 156px 168px;
+    animation: auth-card-fly 8s ease-in-out infinite;
+  }
+  .auth-lift {
+    opacity: 0;
+    animation: auth-lift 8s ease-in-out infinite;
+  }
+  .auth-slot {
+    opacity: 0;
+    animation: auth-slot 8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes auth-lift {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  22%,
+  58% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes auth-slot {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  26%,
+  58% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes auth-card-fly {
+  0%,
+  12% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translate(0, -8px) rotate(4deg) scale(1.05);
+    opacity: 1;
+  }
+  40% {
+    transform: translate(52px, -66px) rotate(9deg) scale(1.05);
+    opacity: 1;
+  }
+  58% {
+    transform: translate(100px, -46px) rotate(5deg) scale(1.05);
+    opacity: 1;
+  }
+  66%,
+  88% {
+    transform: translate(100px, -36px) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  94% {
+    transform: translate(100px, -36px) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  95% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-fly,
+  .auth-lift,
+  .auth-slot {
+    animation: none;
+  }
+}
