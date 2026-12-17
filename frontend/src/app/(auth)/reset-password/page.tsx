@@ -1,17 +1,21 @@
-import { Suspense } from 'react';
-import { AuthHeading } from '@/components/auth/auth-heading';
-import { ResetPasswordForm } from '@/components/auth/reset-password-form';
+import { Suspense } from "react";
+import { AuthHeading } from "@/components/auth/auth-heading";
+import { ResetPasswordForm } from "@/components/auth/reset-password-form";
+import { T } from "@/i18n/t";
 
-export const metadata = { title: 'Đổi mật khẩu | TaskFlow' };
+export const metadata = { title: "Đổi mật khẩu | TaskFlow" };
 
 export default function ResetPasswordPage() {
   return (
     <>
-      <AuthHeading
-        title="Đổi mật khẩu"
-        description="Nhập mật khẩu mới cho tài khoản của bạn."
-      />
-      <Suspense fallback={<p role="status" className="text-center text-muted">Đang tải...</p>}>
+      <AuthHeading titleKey="reset.title" descriptionKey="reset.description" />
+      <Suspense
+        fallback={
+          <p role="status" className="text-center text-muted">
+            <T k="common.loading" />
+          </p>
+        }
+      >
         <ResetPasswordForm />
       </Suspense>
     </>

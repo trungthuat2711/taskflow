@@ -1,0 +1,79 @@
+import type { MessageKey } from "./vi";
+
+export const en: Record<MessageKey, string> = {
+  "common.loading": "Loading...",
+  "common.or": "or",
+  "common.retry": "Try again",
+  "common.show": "Show",
+  "common.hide": "Hide",
+  "common.showPassword": "Show password",
+  "common.hidePassword": "Hide password",
+
+  "theme.label": "Appearance",
+  "theme.system": "System",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  "language.label": "Language",
+
+  "auth.name": "Full name",
+  "auth.email": "Email",
+  "auth.password": "Password",
+  "auth.confirmPassword": "Confirm password",
+  "auth.google": "Continue with Google",
+  "auth.unknownError": "Something went wrong.",
+
+  "login.title": "Welcome back",
+  "login.description": "Log in to open your boards.",
+  "login.submit": "Log in",
+  "login.submitting": "Logging in...",
+  "login.forgot": "Forgot password?",
+  "login.noAccount": "Don't have an account?",
+  "login.createAccount": "Create account",
+  "login.noticeVerified": "Your email has been verified. You can log in now.",
+  "login.noticeReset":
+    "Your password has been reset. Please log in with your new password.",
+  "login.googleDenied": "You cancelled the Google sign-in.",
+  "login.googleFailed": "Google sign-in failed. Please try again.",
+
+  "register.title": "Create your account",
+  "register.description": "Enter your details below to start using TaskFlow.",
+  "register.submit": "Sign up",
+  "register.submitting": "Signing up...",
+  "register.haveAccount": "Already have an account?",
+  "register.login": "Log in",
+
+  "forgot.title": "Forgot password",
+  "forgot.description":
+    "Enter your email and we'll send you reset instructions.",
+  "verify.title": "Verify your email",
+  "reset.title": "Reset password",
+  "reset.description": "Enter a new password for your account.",
+
+  "validation.nameRequired": "Please enter your name",
+  "validation.nameMax": "Name must be at most {max} characters",
+  "validation.emailInvalid": "Invalid email address",
+  "validation.passwordRequired": "Please enter your password",
+  "validation.passwordMin": "Password must be at least {min} characters",
+  "validation.passwordMax": "Password must be at most {max} characters",
+  "validation.passwordMismatch": "Passwords do not match",
+
+  "error.generic": "Something went wrong. Please try again.",
+  "error.server": "The server is having problems. Please try again later.",
+  "error.network": "Cannot reach the server. Please try again.",
+  "error.refreshFailed": "Could not refresh your session. Please try again.",
+  "error.tooManyRequests":
+    "You're doing that too fast. Please try again in a few minutes.",
+
+  "session.checking": "Checking your session...",
+  "session.checkFailed": "Couldn't check your session. Please try again.",
+
+  "userMenu.account": "{name}'s account",
+  "userMenu.login": "Log in",
+  "userMenu.logout": "Log out",
+  "userMenu.loggingOut": "Logging out...",
+  "userMenu.logoutFailed": "Couldn't log out. Please try again.",
+
+  "dashboard.title": "Dashboard",
+  "dashboard.empty": "Your workspaces will appear here.",
+  "dashboard.admin": "System administration",
+};

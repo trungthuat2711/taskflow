@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import clsx from "clsx";
+import type { MessageKey } from "@/i18n";
+import { useT } from "@/i18n/hooks";
 import {
   parsePreference,
   resolveTheme,
@@ -9,10 +11,10 @@ import {
   type ThemePreference,
 } from "@/lib/theme";
 
-const OPTIONS: { value: ThemePreference; label: string }[] = [
-  { value: "system", label: "Hệ thống" },
-  { value: "light", label: "Sáng" },
-  { value: "dark", label: "Tối" },
+const OPTIONS: { value: ThemePreference; labelKey: MessageKey }[] = [
+  { value: "system", labelKey: "theme.system" },
+  { value: "light", labelKey: "theme.light" },
+  { value: "dark", labelKey: "theme.dark" },
 ];
 
 const listeners = new Set<() => void>();
@@ -54,17 +56,23 @@ function subscribe(onChange: () => void) {
   };
 }
 
-function setPreference(pref: ThemePreference) {
+function storePreference(pref: ThemePreference): void {
   try {
     if (pref === "system") localStorage.removeItem(THEME_STORAGE_KEY);
     else localStorage.setItem(THEME_STORAGE_KEY, pref);
   } catch {
+    return;
   }
+}
+
+function setPreference(pref: ThemePreference) {
+  storePreference(pref);
   applyTheme(pref);
   listeners.forEach((listener) => listener());
 }
 
 export function ThemeToggle() {
+  const t = useT();
   const pref = useSyncExternalStore(
     subscribe,
     readPreference,
@@ -74,7 +82,7 @@ export function ThemeToggle() {
   return (
     <div
       role="radiogroup"
-      aria-label="Giao diện"
+      aria-label={t("theme.label")}
       className="inline-flex rounded-control border border-line bg-surface p-0.5"
     >
       {OPTIONS.map((option) => {
@@ -93,7 +101,7 @@ export function ThemeToggle() {
                 : "text-muted hover:text-ink",
             )}
           >
-            {option.label}
+            {t(option.labelKey)}
           </button>
         );
       })}

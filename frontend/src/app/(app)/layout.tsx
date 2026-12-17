@@ -1,9 +1,9 @@
-import { Suspense } from 'react';
-import Link from 'next/link';
-import { AuthGuard } from '@/components/auth/auth-guard';
-import { UserMenu } from '@/components/auth/user-menu';
-import { ThemeToggle } from '@/components/theme/theme-toggle';
-import { Wordmark } from '@/components/ui/wordmark';
+import { Suspense } from "react";
+import Link from "next/link";
+import { AuthGuard } from "@/components/auth/auth-guard";
+import { UserMenu } from "@/components/auth/user-menu";
+import { Wordmark } from "@/components/ui/wordmark";
+import { T } from "@/i18n/t";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -12,12 +12,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <Link href="/dashboard" className="text-base">
           <Wordmark />
         </Link>
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-          <UserMenu />
-        </div>
+        <UserMenu />
       </header>
-      <Suspense fallback={<p role="status" className="p-6 text-muted">Đang tải...</p>}>
+      <Suspense
+        fallback={
+          <p role="status" className="p-6 text-muted">
+            <T k="common.loading" />
+          </p>
+        }
+      >
         <AuthGuard>{children}</AuthGuard>
       </Suspense>
     </>
