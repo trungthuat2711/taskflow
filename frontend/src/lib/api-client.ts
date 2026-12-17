@@ -1,3 +1,6 @@
+import { translate, type MessageKey } from "@/i18n";
+import { getLocale } from "@/i18n/locale-store";
+
 export class ApiError extends Error {
   constructor(
     public readonly status: number,
@@ -12,8 +15,8 @@ export class ApiError extends Error {
 type ApiOptions = Omit<RequestInit, "body"> & { body?: unknown };
 type RefreshOutcome = "ok" | "expired" | "error";
 
-const FIXED_MESSAGES: Record<number, string> = {
-  429: "Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút.",
+const FIXED_MESSAGE_KEYS: Partial<Record<number, MessageKey>> = {
+  429: "error.tooManyRequests",
 };
 
 const NO_REFRESH_PATHS = [
@@ -53,7 +56,7 @@ async function send(path: string, request: RequestInit): Promise<Response> {
     if (error instanceof DOMException && error.name === "AbortError") {
       throw error;
     }
-    throw new ApiError(0, "Không kết nối được máy chủ. Vui lòng thử lại.");
+    throw new ApiError(0, translate(getLocale(), "error.network"));
   }
 }
 
@@ -103,10 +106,7 @@ async function retryAfterRefresh(
     return original;
   }
   if (outcome === "error") {
-    throw new ApiError(
-      0,
-      "Không thể làm mới phiên đăng nhập. Vui lòng thử lại.",
-    );
+    throw new ApiError(0, translate(getLocale(), "error.refreshFailed"));
   }
 
   let res = await send(path, request);
@@ -151,12 +151,14 @@ export async function apiFetch<T>(
 
 function toApiError(status: number, data: unknown): ApiError {
   const body = (data ?? {}) as { message?: unknown; errors?: unknown };
+  const t = (key: MessageKey) => translate(getLocale(), key);
 
-  let message = "Đã xảy ra lỗi. Vui lòng thử lại.";
+  let message = t("error.generic");
+  const fixedKey = FIXED_MESSAGE_KEYS[status];
   if (status >= 500) {
-    message = "Máy chủ đang gặp sự cố, vui lòng thử lại sau.";
-  } else if (FIXED_MESSAGES[status]) {
-    message = FIXED_MESSAGES[status];
+    message = t("error.server");
+  } else if (fixedKey) {
+    message = t(fixedKey);
   } else if (typeof body.message === "string") {
     message = body.message;
   }

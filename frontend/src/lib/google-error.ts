@@ -1,6 +1,10 @@
-export function googleErrorMessage(code: string | null): string | null {
-  if (code === "google_denied") return "Bạn đã huỷ đăng nhập bằng Google.";
-  if (code === "google_failed")
-    return "Đăng nhập Google thất bại. Vui lòng thử lại.";
+import type { Translate } from "@/i18n";
+
+export function googleErrorMessage(
+  code: string | null,
+  t: Translate,
+): string | null {
+  if (code === "google_denied") return t("login.googleDenied");
+  if (code === "google_failed") return t("login.googleFailed");
   return null;
 }
