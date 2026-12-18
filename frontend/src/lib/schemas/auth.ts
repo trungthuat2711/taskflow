@@ -5,6 +5,17 @@ const NAME_MAX = 100;
 const PASSWORD_MIN = 8;
 const PASSWORD_MAX = 72;
 
+function passwordRule(t: Translate) {
+  return z
+    .string()
+    .min(PASSWORD_MIN, {
+      error: t("validation.passwordMin", { min: PASSWORD_MIN }),
+    })
+    .max(PASSWORD_MAX, {
+      error: t("validation.passwordMax", { max: PASSWORD_MAX }),
+    });
+}
+
 export function createRegisterSchema(t: Translate) {
   return z
     .object({
@@ -44,31 +55,38 @@ export function createLoginSchema(t: Translate) {
   });
 }
 
+export function createVerifyEmailSchema(t: Translate) {
+  return z.object({
+    code: z.string().regex(/^\d{6}$/, { error: t("validation.codeInvalid") }),
+  });
+}
+
+export function createForgotPasswordSchema(t: Translate) {
+  return z.object({
+    email: z
+      .string()
+      .trim()
+      .pipe(z.email({ error: t("validation.emailInvalid") })),
+  });
+}
+
+export function createResetPasswordSchema(t: Translate) {
+  return z
+    .object({ newPassword: passwordRule(t), confirmPassword: z.string() })
+    .refine((data) => data.newPassword === data.confirmPassword, {
+      error: t("validation.passwordMismatch"),
+      path: ["confirmPassword"],
+    });
+}
+
 export type LoginInput = z.infer<ReturnType<typeof createLoginSchema>>;
 export type RegisterInput = z.infer<ReturnType<typeof createRegisterSchema>>;
-
-const passwordRule = z
-  .string()
-  .min(8, { error: "Mật khẩu tối thiểu 8 ký tự" })
-  .max(72, { error: "Mật khẩu tối đa 72 ký tự" });
-
-export const verifyEmailSchema = z.object({
-  code: z.string().regex(/^\d{6}$/, { error: "Mã gồm đúng 6 chữ số" }),
-});
-export type VerifyEmailInput = z.infer<typeof verifyEmailSchema>;
-
-export const forgotPasswordSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .pipe(z.email({ error: "Email không hợp lệ" })),
-});
-export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
-
-export const resetPasswordSchema = z
-  .object({ newPassword: passwordRule, confirmPassword: z.string() })
-  .refine((data) => data.newPassword === data.confirmPassword, {
-    error: "Mật khẩu xác nhận không khớp",
-    path: ["confirmPassword"],
-  });
-export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
+export type VerifyEmailInput = z.infer<
+  ReturnType<typeof createVerifyEmailSchema>
+>;
+export type ForgotPasswordInput = z.infer<
+  ReturnType<typeof createForgotPasswordSchema>
+>;
+export type ResetPasswordInput = z.infer<
+  ReturnType<typeof createResetPasswordSchema>
+>;

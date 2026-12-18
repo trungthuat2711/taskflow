@@ -46,6 +46,29 @@ export const vi = {
   "verify.title": "Xác thực email",
   "reset.title": "Đổi mật khẩu",
   "reset.description": "Nhập mật khẩu mới cho tài khoản của bạn.",
+  "forgot.submit": "Gửi hướng dẫn",
+  "forgot.submitting": "Đang gửi...",
+  "forgot.success":
+    "Nếu địa chỉ email này đã đăng ký, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu. Vui lòng kiểm tra hộp thư (kể cả thư rác).",
+  "forgot.backToLogin": "Quay lại đăng nhập",
+
+  "verify.invalidLink": "Liên kết không hợp lệ.",
+  "verify.backToRegister": "Quay lại đăng ký",
+  "verify.sentPrefix": "Chúng tôi đã gửi mã gồm 6 chữ số tới",
+  "verify.sentSuffix": "Mã có hiệu lực trong 15 phút.",
+  "verify.codeLabel": "Mã xác nhận",
+  "verify.submit": "Xác thực",
+  "verify.submitting": "Đang xác thực...",
+  "verify.resend": "Gửi lại mã",
+  "verify.resendIn": "Gửi lại mã sau {seconds} giây",
+  "verify.resent": "Nếu email chưa được xác thực, mã mới đã được gửi.",
+
+  "reset.invalidLink":
+    "Liên kết đặt lại mật khẩu không hợp lệ hoặc đã được mở trước đó.",
+  "reset.requestNewLink": "Yêu cầu liên kết mới",
+  "reset.newPassword": "Mật khẩu mới",
+  "reset.submit": "Đặt lại mật khẩu",
+  "reset.submitting": "Đang lưu...",
 
   "validation.nameRequired": "Vui lòng nhập họ tên",
   "validation.nameMax": "Họ tên tối đa {max} ký tự",
@@ -54,6 +77,7 @@ export const vi = {
   "validation.passwordMin": "Mật khẩu tối thiểu {min} ký tự",
   "validation.passwordMax": "Mật khẩu tối đa {max} ký tự",
   "validation.passwordMismatch": "Mật khẩu xác nhận không khớp",
+  "validation.codeInvalid": "Mã gồm đúng 6 chữ số",
 
   "error.generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
   "error.server": "Máy chủ đang gặp sự cố, vui lòng thử lại sau.",

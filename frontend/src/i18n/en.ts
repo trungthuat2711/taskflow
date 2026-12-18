@@ -48,6 +48,30 @@ export const en: Record<MessageKey, string> = {
   "verify.title": "Verify your email",
   "reset.title": "Reset password",
   "reset.description": "Enter a new password for your account.",
+  "forgot.submit": "Send instructions",
+  "forgot.submitting": "Sending...",
+  "forgot.success":
+    "If this email address is registered, we have sent password reset instructions. Please check your inbox (including spam).",
+  "forgot.backToLogin": "Back to log in",
+
+  "verify.invalidLink": "Invalid link.",
+  "verify.backToRegister": "Back to sign up",
+  "verify.sentPrefix": "We sent a 6-digit code to",
+  "verify.sentSuffix": "The code is valid for 15 minutes.",
+  "verify.codeLabel": "Verification code",
+  "verify.submit": "Verify",
+  "verify.submitting": "Verifying...",
+  "verify.resend": "Resend code",
+  "verify.resendIn": "Resend code in {seconds}s",
+  "verify.resent":
+    "If the email is not verified yet, a new code has been sent.",
+
+  "reset.invalidLink":
+    "This password reset link is invalid or has already been opened.",
+  "reset.requestNewLink": "Request a new link",
+  "reset.newPassword": "New password",
+  "reset.submit": "Reset password",
+  "reset.submitting": "Saving...",
 
   "validation.nameRequired": "Please enter your name",
   "validation.nameMax": "Name must be at most {max} characters",
@@ -56,6 +80,7 @@ export const en: Record<MessageKey, string> = {
   "validation.passwordMin": "Password must be at least {min} characters",
   "validation.passwordMax": "Password must be at most {max} characters",
   "validation.passwordMismatch": "Passwords do not match",
+  "validation.codeInvalid": "The code must be exactly 6 digits",
 
   "error.generic": "Something went wrong. Please try again.",
   "error.server": "The server is having problems. Please try again later.",
