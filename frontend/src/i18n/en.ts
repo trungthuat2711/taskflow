@@ -97,6 +97,16 @@ export const en: Record<MessageKey, string> = {
   "userMenu.logout": "Log out",
   "userMenu.loggingOut": "Logging out...",
   "userMenu.logoutFailed": "Couldn't log out. Please try again.",
+  "userMenu.changeAvatar": "Change profile photo",
+  "userMenu.uploadingAvatar": "Uploading...",
+  "userMenu.removeAvatar": "Remove profile photo",
+  "userMenu.removingAvatar": "Removing...",
+
+  "avatar.invalidType": "Only JPG, PNG or WEBP images are accepted.",
+  "avatar.tooLarge": "Image is too large, 2MB max.",
+  "avatar.invalidFile": "This file isn't a valid image.",
+  "avatar.uploadFailed": "Couldn't update your photo. Please try again.",
+  "avatar.removeFailed": "Couldn't remove your photo. Please try again.",
 
   "dashboard.title": "Dashboard",
   "dashboard.empty": "Your workspaces will appear here.",

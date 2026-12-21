@@ -117,19 +117,29 @@ async function retryAfterRefresh(
   return res;
 }
 
+function encodeBody(body: unknown): BodyInit | undefined {
+  if (body === undefined) {
+    return undefined;
+  }
+  if (body instanceof FormData) {
+    return body;
+  }
+  return JSON.stringify(body);
+}
+
 export async function apiFetch<T>(
   path: string,
   { body, headers, ...init }: ApiOptions = {},
 ): Promise<T> {
   const requestHeaders = new Headers(headers);
-  if (body !== undefined) {
+  if (body !== undefined && !(body instanceof FormData)) {
     requestHeaders.set("Content-Type", "application/json");
   }
 
   const request: RequestInit = {
     ...init,
     headers: requestHeaders,
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: encodeBody(body),
   };
 
   let res = await send(path, request);

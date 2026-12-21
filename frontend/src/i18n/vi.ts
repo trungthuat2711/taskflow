@@ -95,6 +95,16 @@ export const vi = {
   "userMenu.logout": "Đăng xuất",
   "userMenu.loggingOut": "Đang đăng xuất...",
   "userMenu.logoutFailed": "Chưa đăng xuất được, vui lòng thử lại.",
+  "userMenu.changeAvatar": "Đổi ảnh đại diện",
+  "userMenu.uploadingAvatar": "Đang tải ảnh lên...",
+  "userMenu.removeAvatar": "Xoá ảnh đại diện",
+  "userMenu.removingAvatar": "Đang xoá ảnh...",
+
+  "avatar.invalidType": "Chỉ chấp nhận ảnh JPG, PNG hoặc WEBP.",
+  "avatar.tooLarge": "Ảnh quá lớn, tối đa 2MB.",
+  "avatar.invalidFile": "Tệp không phải ảnh hợp lệ.",
+  "avatar.uploadFailed": "Chưa đổi được ảnh, vui lòng thử lại.",
+  "avatar.removeFailed": "Chưa xoá được ảnh, vui lòng thử lại.",
 
   "dashboard.title": "Bảng điều khiển",
   "dashboard.empty": "Các workspace của bạn sẽ hiện ở đây.",
