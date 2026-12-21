@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ChangeEvent } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { LanguageToggle } from "@/components/i18n/language-toggle";
@@ -8,6 +8,13 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Avatar } from "@/components/ui/avatar";
 import { Button, buttonStyles } from "@/components/ui/button";
 import { useT } from "@/i18n/hooks";
+import {
+  AVATAR_ACCEPT,
+  uploadErrorKey,
+  validateAvatarFile,
+  type AvatarErrorKey,
+} from "@/lib/avatar";
+import { useDeleteAvatar, useUploadAvatar } from "@/lib/mutations/avatar";
 import { useLogout } from "@/lib/mutations/auth";
 import { meQueryOptions } from "@/lib/queries/auth";
 
@@ -15,7 +22,11 @@ export function UserMenu() {
   const t = useT();
   const { data: me, isPending } = useQuery(meQueryOptions());
   const logout = useLogout();
+  const uploadAvatar = useUploadAvatar();
+  const deleteAvatar = useDeleteAvatar();
   const [open, setOpen] = useState(false);
+  const [avatarError, setAvatarError] = useState<AvatarErrorKey | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
@@ -67,7 +78,31 @@ export function UserMenu() {
       </Link>
     );
   }
+  const avatarBusy = uploadAvatar.isPending || deleteAvatar.isPending;
 
+  const onPickAvatar = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    const invalid = validateAvatarFile(file);
+    if (invalid) {
+      setAvatarError(invalid);
+      return;
+    }
+
+    setAvatarError(null);
+    uploadAvatar.mutate(file, {
+      onError: (error) => setAvatarError(uploadErrorKey(error)),
+    });
+  };
+
+  const onRemoveAvatar = () => {
+    setAvatarError(null);
+    deleteAvatar.mutate(undefined, {
+      onError: () => setAvatarError("avatar.removeFailed"),
+    });
+  };
   return (
     <div ref={containerRef} className="relative">
       <button
@@ -106,6 +141,44 @@ export function UserMenu() {
               <p className="truncate font-medium">{me.name}</p>
               <p className="truncate text-muted">{me.email}</p>
             </div>
+          </div>
+          <div className="space-y-2">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept={AVATAR_ACCEPT}
+              className="hidden"
+              onChange={onPickAvatar}
+            />
+            <Button
+              variant="secondary"
+              size="sm"
+              fullWidth
+              disabled={avatarBusy}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              {uploadAvatar.isPending
+                ? t("userMenu.uploadingAvatar")
+                : t("userMenu.changeAvatar")}
+            </Button>
+            {me.avatarUrl && (
+              <Button
+                variant="secondary"
+                size="sm"
+                fullWidth
+                disabled={avatarBusy}
+                onClick={onRemoveAvatar}
+              >
+                {deleteAvatar.isPending
+                  ? t("userMenu.removingAvatar")
+                  : t("userMenu.removeAvatar")}
+              </Button>
+            )}
+            {avatarError && (
+              <p role="alert" className="text-sm text-danger">
+                {t(avatarError)}
+              </p>
+            )}
           </div>
 
           <div className="space-y-1.5 border-t border-line pt-4">
