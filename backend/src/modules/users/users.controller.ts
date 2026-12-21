@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   Controller,
+  Delete,
   Patch,
   Post,
   Req,
@@ -31,8 +32,8 @@ export class UsersController {
   @ApiBody({
     schema: {
       type: 'object',
-      properties: { image: { type: 'string', format: 'binary' } },
-      required: ['image'],
+      properties: { avatar: { type: 'string', format: 'binary' } },
+      required: ['avatar'],
     },
   })
   @UseGuards(JwtAuthGuard)
@@ -47,7 +48,7 @@ export class UsersController {
 
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard)
-  @Patch('/avatar')
+  @Delete('/avatar')
   async deleteAvatar(@Req() req) {
     return await this.usersService.deleteAvatar(req.user.userId);
   }

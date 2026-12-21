@@ -11,6 +11,7 @@ import { CloudinaryService } from '../cloudinary/cloudinary.service';
 import { RbacService } from '../rbac/rbac.service';
 import { TokenBlacklistService } from '../token-blacklist/token-blacklist.service';
 import { SYSTEM_ROLES } from '../rbac/rbac.constants';
+import { hasImageSignature } from 'src/common/utils/image-signature.util';
 
 @Injectable()
 export class UsersService {
@@ -176,6 +177,12 @@ export class UsersService {
   }
 
   async updateAvatar(id: number, file: Express.Multer.File): Promise<User> {
+    if (!hasImageSignature(file.buffer)) {
+      throw new BadRequestException(
+        'Tệp không phải ảnh JPG, PNG hoặc WEBP hợp lệ',
+      );
+    }
+
     const user = await this.getByIdOrFail(id);
 
     const uploaded = await this.cloudinaryService.uploadImage(file, 'users');
@@ -202,7 +209,7 @@ export class UsersService {
   async deleteAvatar(id: number): Promise<User> {
     const user = await this.getByIdOrFail(id);
 
-    if (!user.avatarPublicId) {
+    if (!user.avatarUrl && !user.avatarPublicId) {
       throw new BadRequestException('Người dùng này chưa có ảnh');
     }
 
@@ -211,7 +218,9 @@ export class UsersService {
     user.avatarPublicId = null;
     const saved = await this.userRepository.save(user);
 
-    await this.cloudinaryService.deleteImage(publicId);
+    if (publicId) {
+      await this.cloudinaryService.deleteImage(publicId);
+    }
 
     return saved;
   }
