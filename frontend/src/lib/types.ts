@@ -8,18 +8,6 @@ export interface Tag {
   name: string;
 }
 
-export interface Product {
-  id: number;
-  name: string;
-  price: number;
-  description: string | null;
-  imageUrl: string | null;
-  createdAt: string;
-  updatedAt: string;
-  category: Category;
-  tags: Tag[];
-}
-
 export interface Paginated<T> {
   items: T[];
   meta: { page: number; limit: number; total: number; totalPages: number };
