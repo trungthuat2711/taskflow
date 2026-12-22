@@ -109,6 +109,40 @@ export const en: Record<MessageKey, string> = {
   "avatar.removeFailed": "Couldn't remove your photo. Please try again.",
 
   "dashboard.title": "Dashboard",
-  "dashboard.empty": "Your workspaces will appear here.",
   "dashboard.admin": "System administration",
+
+  "kanban.create": "Create",
+  "kanban.creating": "Creating...",
+  "kanban.save": "Save",
+  "kanban.saving": "Saving...",
+  "kanban.cancel": "Cancel",
+  "kanban.rename": "Rename",
+  "kanban.renameLabel": "New name",
+  "kanban.renameItem": "Rename {name}",
+  "kanban.remove": "Delete",
+  "kanban.removing": "Deleting...",
+  "kanban.removeItem": "Delete {name}",
+  "kanban.actionFailed": "Something went wrong. Please try again.",
+  "kanban.notFound": "This item no longer exists.",
+  "kanban.nameRequired": "Please enter a name.",
+  "kanban.nameMax": "Names can be up to {max} characters.",
+
+  "workspaces.title": "Your workspaces",
+  "workspaces.empty":
+    "You don't have any workspaces yet. Create your first one to get started.",
+  "workspaces.createButton": "Create workspace",
+  "workspaces.createLabel": "Workspace name",
+  "workspaces.removeConfirm":
+    "Delete workspace “{name}”? All boards and cards inside will be deleted and can't be restored.",
+  "workspaces.loadFailed": "Couldn't load your workspaces.",
+  "workspaces.notFound": "This workspace wasn't found.",
+  "workspaces.backToList": "All workspaces",
+
+  "boards.title": "Boards",
+  "boards.empty": "This workspace has no boards yet.",
+  "boards.createButton": "Create board",
+  "boards.createLabel": "Board name",
+  "boards.removeConfirm":
+    "Delete board “{name}”? All lists and cards inside will be deleted and can't be restored.",
+  "boards.loadFailed": "Couldn't load the boards.",
 };

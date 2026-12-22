@@ -1,6 +1,6 @@
 import clsx from "clsx";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "danger";
 type Size = "md" | "sm";
 type StyleOptions = { variant?: Variant; size?: Size; fullWidth?: boolean };
 
@@ -8,6 +8,7 @@ const VARIANTS: Record<Variant, string> = {
   primary: "bg-ink text-on-ink hover:opacity-90",
   secondary: "border border-line bg-surface text-ink hover:bg-canvas",
   ghost: "text-muted hover:bg-ink/5 hover:text-ink",
+  danger: "bg-danger text-surface hover:opacity-90",
 };
 
 const SIZES: Record<Size, string> = {

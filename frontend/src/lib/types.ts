@@ -13,6 +13,20 @@ export interface Paginated<T> {
   meta: { page: number; limit: number; total: number; totalPages: number };
 }
 
+export interface Workspace {
+  id: number;
+  name: string;
+  ownerId: number;
+  createdAt: string;
+}
+
+export interface Board {
+  id: number;
+  name: string;
+  workspaceId: number;
+  createdAt: string;
+}
+
 export interface CurrentUser {
   id: number;
   email: string;

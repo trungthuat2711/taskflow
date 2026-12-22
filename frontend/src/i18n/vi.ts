@@ -107,8 +107,42 @@ export const vi = {
   "avatar.removeFailed": "Chưa xoá được ảnh, vui lòng thử lại.",
 
   "dashboard.title": "Bảng điều khiển",
-  "dashboard.empty": "Các workspace của bạn sẽ hiện ở đây.",
   "dashboard.admin": "Quản trị hệ thống",
+
+  "kanban.create": "Tạo",
+  "kanban.creating": "Đang tạo...",
+  "kanban.save": "Lưu",
+  "kanban.saving": "Đang lưu...",
+  "kanban.cancel": "Huỷ",
+  "kanban.rename": "Đổi tên",
+  "kanban.renameLabel": "Tên mới",
+  "kanban.renameItem": "Đổi tên {name}",
+  "kanban.remove": "Xoá",
+  "kanban.removing": "Đang xoá...",
+  "kanban.removeItem": "Xoá {name}",
+  "kanban.actionFailed": "Chưa thực hiện được, vui lòng thử lại.",
+  "kanban.notFound": "Mục này không còn tồn tại.",
+  "kanban.nameRequired": "Vui lòng nhập tên.",
+  "kanban.nameMax": "Tên tối đa {max} ký tự.",
+
+  "workspaces.title": "Không gian của bạn",
+  "workspaces.empty":
+    "Bạn chưa có không gian nào. Tạo không gian đầu tiên để bắt đầu.",
+  "workspaces.createButton": "Tạo không gian",
+  "workspaces.createLabel": "Tên không gian",
+  "workspaces.removeConfirm":
+    "Xoá không gian “{name}”? Mọi bảng và thẻ bên trong sẽ bị xoá và không khôi phục được.",
+  "workspaces.loadFailed": "Chưa tải được danh sách không gian.",
+  "workspaces.notFound": "Không tìm thấy không gian này.",
+  "workspaces.backToList": "Tất cả không gian",
+
+  "boards.title": "Bảng",
+  "boards.empty": "Không gian này chưa có bảng nào.",
+  "boards.createButton": "Tạo bảng",
+  "boards.createLabel": "Tên bảng",
+  "boards.removeConfirm":
+    "Xoá bảng “{name}”? Mọi cột và thẻ bên trong sẽ bị xoá và không khôi phục được.",
+  "boards.loadFailed": "Chưa tải được danh sách bảng.",
 } as const;
 
 export type MessageKey = keyof typeof vi;
