@@ -5,12 +5,15 @@ import { Button } from "@/components/ui/button";
 import type { MessageKey } from "@/i18n";
 import { useT } from "@/i18n/hooks";
 import { checkName, kanbanErrorKey, NAME_MAX } from "@/lib/kanban";
+import { notify } from "@/lib/notify";
 
 type NameFormProps = {
   inputLabel: MessageKey;
   submitLabel: MessageKey;
   pendingLabel: MessageKey;
   initialValue?: string;
+  maxLength?: number;
+  clearOnSuccess?: boolean;
   onSubmit: (name: string) => Promise<unknown>;
   onCancel: () => void;
 };
@@ -20,6 +23,8 @@ export function NameForm({
   submitLabel,
   pendingLabel,
   initialValue = "",
+  maxLength = NAME_MAX,
+  clearOnSuccess = false,
   onSubmit,
   onCancel,
 }: NameFormProps) {
@@ -33,7 +38,7 @@ export function NameForm({
     event.preventDefault();
     if (pending) return;
 
-    const check = checkName(value);
+    const check = checkName(value, maxLength);
     if (!check.ok) {
       setErrorKey(check.error);
       return;
@@ -43,8 +48,9 @@ export function NameForm({
     setPending(true);
     try {
       await onSubmit(check.name);
+      if (clearOnSuccess) setValue("");
     } catch (error) {
-      setErrorKey(kanbanErrorKey(error));
+      notify.error(t(kanbanErrorKey(error)));
     } finally {
       setPending(false);
     }
@@ -63,7 +69,7 @@ export function NameForm({
         onChange={(event) => setValue(event.target.value)}
         onKeyDown={onKeyDown}
         onFocus={(event) => event.currentTarget.select()}
-        maxLength={NAME_MAX}
+        maxLength={maxLength}
         readOnly={pending}
         autoFocus
         aria-label={t(inputLabel)}
@@ -81,7 +87,7 @@ export function NameForm({
       </div>
       {errorKey && (
         <p id={errorId} role="alert" className="text-sm text-danger">
-          {t(errorKey, { max: NAME_MAX })}
+          {t(errorKey, { max: maxLength })}
         </p>
       )}
     </form>

@@ -132,6 +132,7 @@ export const vi = {
   "workspaces.createLabel": "Tên không gian",
   "workspaces.removeConfirm":
     "Xoá không gian “{name}”? Mọi bảng và thẻ bên trong sẽ bị xoá và không khôi phục được.",
+  "workspaces.removed": "Đã xoá không gian “{name}”.",
   "workspaces.loadFailed": "Chưa tải được danh sách không gian.",
   "workspaces.notFound": "Không tìm thấy không gian này.",
   "workspaces.backToList": "Tất cả không gian",
@@ -142,7 +143,28 @@ export const vi = {
   "boards.createLabel": "Tên bảng",
   "boards.removeConfirm":
     "Xoá bảng “{name}”? Mọi cột và thẻ bên trong sẽ bị xoá và không khôi phục được.",
+  "boards.removed": "Đã xoá bảng “{name}”.",
   "boards.loadFailed": "Chưa tải được danh sách bảng.",
+
+  "boardView.backToWorkspace": "Về không gian",
+  "boardView.notFound": "Không tìm thấy bảng này.",
+  "boardView.loadFailed": "Chưa tải được bảng.",
+
+  "lists.empty": "Bảng này chưa có cột nào. Thêm cột đầu tiên để bắt đầu.",
+  "lists.addButton": "Thêm cột",
+  "lists.createLabel": "Tên cột",
+  "lists.removeConfirm": "Xoá cột “{name}”? Không thể khôi phục.",
+  "lists.removeConfirmCount":
+    "Xoá cột “{name}”? Số thẻ trong cột: {count}. Không thể khôi phục.",
+  "lists.removed": "Đã xoá cột “{name}”.",
+  "lists.loadFailed": "Chưa tải được các cột.",
+
+  "cards.addButton": "Thêm thẻ",
+  "cards.createLabel": "Tiêu đề thẻ",
+  "cards.loadFailed": "Chưa tải được thẻ.",
+
+  "toast.regionLabel": "Thông báo",
+  "toast.close": "Đóng thông báo",
 } as const;
 
 export type MessageKey = keyof typeof vi;
