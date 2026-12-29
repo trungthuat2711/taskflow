@@ -32,6 +32,7 @@ function BoardTile({
       href={`/boards/${board.id}`}
       name={board.name}
       confirmKey="boards.removeConfirm"
+      removedKey="boards.removed"
       onRename={(name) => rename.mutateAsync({ id: board.id, name })}
       onRemove={() => remove.mutateAsync(board.id)}
     />

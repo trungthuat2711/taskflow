@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { AuthGuard } from "@/components/auth/auth-guard";
 import { UserMenu } from "@/components/auth/user-menu";
+import { AppToaster } from "@/components/ui/toaster";
 import { Wordmark } from "@/components/ui/wordmark";
 import { T } from "@/i18n/t";
 
@@ -23,6 +24,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       >
         <AuthGuard>{children}</AuthGuard>
       </Suspense>
+      <AppToaster />
     </>
   );
 }

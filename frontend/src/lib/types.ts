@@ -27,6 +27,23 @@ export interface Board {
   createdAt: string;
 }
 
+export interface BoardList {
+  id: number;
+  name: string;
+  boardId: number;
+  createdAt: string;
+}
+
+export interface Card {
+  id: number;
+  title: string;
+  description: string | null;
+  position: number;
+  imageUrl: string | null;
+  listId: number;
+  createdAt: string;
+}
+
 export interface CurrentUser {
   id: number;
   email: string;

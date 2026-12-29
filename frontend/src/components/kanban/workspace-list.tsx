@@ -23,6 +23,7 @@ function WorkspaceTile({ workspace }: { workspace: Workspace }) {
       href={`/workspaces/${workspace.id}`}
       name={workspace.name}
       confirmKey="workspaces.removeConfirm"
+      removedKey="workspaces.removed"
       onRename={(name) => rename.mutateAsync({ id: workspace.id, name })}
       onRemove={() => remove.mutateAsync(workspace.id)}
     />
